@@ -1,338 +1,50 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samad Gaming Area</title>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#080a12;color:#fff;font-family:Arial,sans-serif}
-:root{--blue:#00e5ff;--panel:#111827;--muted:#aab4c8}
-header{height:75px;padding:0 7%;display:flex;justify-content:space-between;align-items:center;background:#0b101d;border-bottom:1px solid #263148;position:sticky;top:0;z-index:10}
-.logo{font-size:22px;font-weight:bold;color:var(--blue);text-shadow:0 0 12px #00e5ff44}
-nav{display:flex;gap:25px}
-nav a{color:#fff;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--blue)}
-.hero{min-height:530px;display:flex;align-items:center;padding:70px 8%;background:linear-gradient(90deg,#050710 5%,#050710d9 40%,transparent),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=90') center/cover}
-.hero-content{max-width:720px}
-.badge{color:var(--blue);letter-spacing:4px;font-size:12px}
-.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.1;margin:20px 0}
-.hero h1 span{color:var(--blue)}
-.hero p{color:#c2ccdc;line-height:1.8;font-size:17px;max-width:540px}
-.btn{display:inline-block;border:0;border-radius:5px;padding:14px 24px;background:var(--blue);color:#050b14;font-weight:bold;cursor:pointer;margin-top:25px}
-.btn:hover{box-shadow:0 0 22px #00e5ff77}
-.section{padding:65px 7%}
-.section-heading{font-size:32px;margin-bottom:12px}
-.subheading{color:var(--muted);margin-bottom:30px}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-.search{flex:1;min-width:200px;background:#101827;border:1px solid #263550;color:white;padding:14px;border-radius:8px;outline:none}
-.search:focus{border-color:var(--blue)}
-.filters{display:flex;gap:10px;flex-wrap:wrap}
-.filters button{background:#121b2c;color:#dbe4f3;border:1px solid #28364e;border-radius:20px;padding:10px 17px;cursor:pointer}
-.filters button.active,.filters button:hover{background:var(--blue);color:#06101a}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--panel);border:1px solid #27344a;border-radius:12px;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 10px 30px #00e5ff12}
-.card img{width:100%;height:220px;object-fit:cover;display:block;background:#1b2437}
-.card-body{padding:19px}
-.card h3{font-size:20px;margin-bottom:10px}
-.card p{color:var(--muted);font-size:14px;line-height:1.7}
-.genre{display:inline-block;color:var(--blue);font-size:12px;margin:14px 0}
-.details-btn{width:100%;padding:12px;background:#152137;border:1px solid #00e5ff77;color:var(--blue);border-radius:6px;cursor:pointer}
-.details-btn:hover{background:var(--blue);color:#07101b}
-#detailsPage{display:none;padding:40px 7% 70px}
-.back-btn{padding:12px 18px;border:1px solid #32435d;color:white;background:#141d2e;border-radius:7px;cursor:pointer;margin-bottom:25px}
-.detail-cover{width:100%;height:360px;object-fit:cover;border-radius:12px;border:1px solid #273750}
-.detail-title{font-size:clamp(30px,5vw,50px);margin:25px 0 12px;color:var(--blue)}
-.detail-description{color:#c3ccdc;line-height:1.9;max-width:900px}
-.detail-meta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.meta{padding:10px 16px;background:#131e30;border:1px solid #263850;border-radius:7px;color:var(--blue)}
-.detail-columns{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:25px}
-.detail-box{padding:25px;background:#111827;border:1px solid #27344a;border-radius:10px}
-.detail-box h3{color:var(--blue);margin-bottom:16px}
-.detail-box p,.detail-box li{color:#b9c4d7;line-height:1.9}
-.detail-box ul{padding-left:20px}
-.about{background:#0d1321}
-.about p{max-width:850px;color:#b9c4d7;line-height:1.9}
-footer{text-align:center;padding:60px 20px;background:#070a11;border-top:1px solid #263148}
-footer h2{font-size:30px;color:var(--blue);margin-bottom:15px}
-footer p{color:#9daac0;line-height:1.9}
-.footer-brand{margin-top:22px;color:white;font-weight:bold}
-.copyright{font-size:12px;margin-top:25px;color:#69758c}
-.no-result{color:var(--muted);padding:20px}
-
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){
- header{height:auto;padding:18px 5%;flex-direction:column;gap:18px}
- nav{gap:18px}
- .hero{min-height:420px;padding:50px 6%}
- .grid{grid-template-columns:1fr}
- .section{padding:45px 5%}
- .detail-columns{grid-template-columns:1fr}
- .detail-cover{height:230px}
- #detailsPage{padding:25px 5%}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">🎮 SAMAD GAMING</div>
-  <nav>
-    <a href="#" onclick="showLibrary()">Home</a>
-    <a href="#games" onclick="showLibrary()">Games</a>
-    <a href="#about" onclick="showLibrary()">About</a>
-  </nav>
-</header>
-
-<!-- WELCOME SCREEN -->
-<div id="libraryPage">
-
-<section class="hero">
-  <div class="hero-content">
-    <div class="badge">WELCOME TO MY GAMING WORLD</div>
-    <h1>Welcome <span>Samad</span><br>Gaming Area</h1>
-    <p>Enter a world of legendary games, epic adventures,
-       stunning graphics and unforgettable experiences.</p>
-    <button class="btn" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
-      EXPLORE GAMES ↗
-    </button>
-  </div>
-</section>
-
-<section class="section" id="games">
-  <h2 class="section-heading">🎮 Game Library</h2>
-  <p class="subheading">Choose a game and explore its universe.</p>
-
-  <div class="tools">
-    <input class="search" id="search" placeholder="🔎 Search games..." oninput="renderGames()">
-    <div class="filters">
-      <button class="active" onclick="filterGames('All',this)">All</button>
-      <button onclick="filterGames('Action',this)">Action</button>
-      <button onclick="filterGames('Adventure',this)">Adventure</button>
-      <button onclick="filterGames('Racing',this)">Racing</button>
-      <button onclick="filterGames('Horror',this)">Horror</button>
-    </div>
-  </div>
-
-  <div class="grid" id="gameGrid"></div>
-</section>
-
-<section class="section about" id="about">
-  <h2 class="section-heading">About Samad Gaming Area</h2>
-  <p>
-    This is a personal gaming collection dedicated to PC gaming.
-    Discover different worlds, legendary stories, exciting races and
-    cinematic adventures. Find a game, explore its details and enjoy
-    the ultimate gaming experience.
-  </p>
-</section>
-
-</div>
-
-<!-- SEPARATE GAME DETAILS SCREEN -->
-<section id="detailsPage">
-  <button class="back-btn" onclick="showLibrary()">← Back to Game Library</button>
-  <div id="detailContent"></div>
-</section>
-
-<footer>
-  <h2>Thanks for Visiting! ✨</h2>
-  <p>
-    Every game is a new journey.<br>
-    Every adventure has a story.<br>
-    Keep exploring. Keep playing. Keep dreaming.
-  </p>
-  <div class="footer-brand">SEE YOU AGAIN — SAMAD GAMING AREA</div>
-  <div class="copyright">© 2026 Samad Gaming Area | All Rights Reserved</div>
-</footer>
-
-<script>
-const games = [
-{
-name:"Grand Theft Auto V",
-genre:"Action",
-year:"2013",
-img:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
-description:"Explore Los Santos, an enormous open-world city full of missions, vehicles, activities and adventures.",
-story:"Follow Michael, Franklin and Trevor as their lives become connected through a series of dangerous adventures in Los Santos.",
-features:["Open-world exploration","Story mode","Vehicles and activities","Action and missions"],
-requirements:["OS: Windows 10 64-bit","CPU: Intel Core i5 / AMD equivalent","RAM: 8 GB minimum recommended","GPU: Dedicated graphics recommended","Storage: Large available space required"]
-},
-{
-name:"Red Dead Redemption 2",
-genre:"Adventure",
-year:"2018",
-img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-description:"An epic western open-world adventure with beautiful landscapes, wildlife, towns and cinematic storytelling.",
-story:"Arthur Morgan and the Van der Linde gang struggle to survive as the American frontier changes around them.",
-features:["Open-world western","Wildlife and exploration","Story-driven gameplay","Horse riding and activities"],
-requirements:["OS: Windows 10 64-bit","CPU: Intel Core i5 / AMD equivalent","RAM: 8 GB minimum","GPU: Dedicated graphics","Storage: Approximately 150 GB"]
-},
-{
-name:"Cyberpunk 2077",
-genre:"Action",
-year:"2020",
-img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
-description:"Explore Night City, a futuristic metropolis with technology, quests, characters and a vast world.",
-story:"Play as V, a mercenary navigating a futuristic city where choices and relationships shape the adventure.",
-features:["Futuristic open world","Character customization","Story choices","Exploration and quests"],
-requirements:["OS: Windows 10 64-bit","CPU: Intel Core i7 / AMD equivalent recommended","RAM: 16 GB recommended","GPU: Dedicated graphics","Storage: SSD recommended"]
-},
-{
-name:"Forza Horizon 5",
-genre:"Racing",
-year:"2021",
-img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg",
-description:"A colorful open-world racing game with a huge collection of cars and scenic locations inspired by Mexico.",
-story:"Build your racing journey through festivals, events, challenges and exploration across diverse environments.",
-features:["Open-world racing","Large car collection","Dynamic weather","Online events"],
-requirements:["OS: Windows 10/11 64-bit","CPU: Intel Core i5 / AMD equivalent","RAM: 8 GB minimum","GPU: Dedicated graphics","Storage: SSD recommended"]
-},
-{
-name:"God of War Ragnarök",
-genre:"Adventure",
-year:"2024",
-img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg",
-description:"A cinematic adventure through the Norse realms with puzzles, exploration and intense battles.",
-story:"Kratos and Atreus travel through the Norse realms while facing powerful foes and difficult decisions.",
-features:["Norse mythology","Cinematic story","Exploration","Puzzle and combat gameplay"],
-requirements:["OS: Windows 10 64-bit","CPU: Intel Core i5 / AMD equivalent","RAM: 8 GB minimum","GPU: Dedicated graphics","Storage: SSD recommended"]
-},
-{
-name:"Resident Evil 4",
-genre:"Horror",
-year:"2023",
-img:"https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg",
-description:"A survival horror adventure featuring exploration, puzzles, suspense and challenging encounters.",
-story:"Leon S. Kennedy travels to a remote village to investigate the disappearance of a person and uncovers a mysterious threat.",
-features:["Survival horror","Atmospheric exploration","Puzzle solving","Cinematic action"],
-requirements:["OS: Windows 10 64-bit","CPU: Intel Core i5 / AMD equivalent","RAM: 8 GB minimum","GPU: Dedicated graphics","Storage: SSD recommended"]
-},
-{
-name:"Elden Ring",
-genre:"Adventure",
-year:"2022",
-img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
-description:"Discover a mysterious fantasy world filled with hidden locations, challenging enemies and secrets.",
-story:"Explore the Lands Between, meet unusual characters and uncover the mysteries of the Elden Ring.",
-features:["Fantasy open world","Exploration","Boss encounters","Character customization"],
-requirements:["OS: Windows 10","CPU: Intel Core i5 / AMD equivalent","RAM: 12 GB","GPU: Dedicated graphics","Storage: SSD recommended"]
-},
-{
-name:"Minecraft",
-genre:"Adventure",
-year:"2011",
-img:"https://cdn.cloudflare.steamstatic.com/steam/apps/2767030/header.jpg",
-description:"Create, explore and build in a block-based world where your imagination shapes the experience.",
-story:"Explore a world of blocks, collect resources, build structures and create your own adventures.",
-features:["Creative building","Survival mode","Exploration","Multiplayer worlds"],
-requirements:["OS: Windows","CPU: Modern dual-core processor","RAM: 4 GB minimum","GPU: Integrated graphics may work","Storage: Modest storage required"]
-},
-{
-name:"The Witcher 3",
-genre:"Adventure",
-year:"2015",
-img:"https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
-description:"An award-winning fantasy adventure filled with monsters, quests, characters and a massive world.",
-story:"Follow Geralt of Rivia, a monster hunter searching for his adopted daughter in a dangerous fantasy world.",
-features:["Fantasy open world","Story quests","Monster hunting","Exploration"],
-requirements:["OS: Windows 10 64-bit","CPU: Intel Core i5 / AMD equivalent","RAM: 8 GB","GPU: Dedicated graphics","Storage: SSD recommended"]
-}
-];
-
-let currentFilter="All";
-
-function renderGames(){
- const search=document.getElementById("search").value.toLowerCase();
- const grid=document.getElementById("gameGrid");
-
- const filtered=games.filter(g=>
-   (currentFilter==="All"||g.genre===currentFilter)&&
-   g.name.toLowerCase().includes(search)
- );
-
- if(!filtered.length){
-   grid.innerHTML='<p class="no-result">No games found.</p>';
-   return;
- }
-
- grid.innerHTML=filtered.map(g=>`
-   <article class="card">
-     <img src="${g.img}" alt="${g.name}" loading="lazy">
-     <div class="card-body">
-       <h3>${g.name}</h3>
-       <p>${g.description}</p>
-       <span class="genre">${g.genre} • ${g.year}</span>
-       <button class="details-btn" onclick="openDetails('${g.name}')">
-         VIEW GAME DETAILS →
-       </button>
-     </div>
-   </article>
- `).join("");
-}
-
-function filterGames(category,btn){
- currentFilter=category;
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- renderGames();
-}
-
-function openDetails(name){
- const g=games.find(x=>x.name===name);
- if(!g)return;
-
- document.getElementById("libraryPage").style.display="none";
- document.getElementById("detailsPage").style.display="block";
- window.scrollTo({top:0,behavior:"smooth"});
-
- document.getElementById("detailContent").innerHTML=`
-   <img class="detail-cover" src="${g.img}" alt="${g.name}">
-   <h1 class="detail-title">${g.name}</h1>
-   <p class="detail-description">${g.description}</p>
-
-   <div class="detail-meta">
-     <span class="meta">🎮 ${g.genre}</span>
-     <span class="meta">📅 ${g.year}</span>
-     <span class="meta">💻 PC</span>
-   </div>
-
-   <div class="detail-columns">
-     <div class="detail-box">
-       <h3>📖 Game Story</h3>
-       <p>${g.story}</p>
-       <br>
-       <h3>✨ Main Features</h3>
-       <ul>${g.features.map(f=>`<li>${f}</li>`).join("")}</ul>
-     </div>
-
-     <div class="detail-box">
-       <h3>💻 PC Requirements</h3>
-       <ul>${g.requirements.map(r=>`<li>${r}</li>`).join("")}</ul>
-       <br>
-       <p style="font-size:12px">
-         Note: Requirements shown here are general estimates.
-         Check the official game page for exact specifications.
-       </p>
-     </div>
-   </div>
- `;
-}
-
-function showLibrary(){
- document.getElementById("detailsPage").style.display="none";
- document.getElementById("libraryPage").style.display="block";
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-renderGames();
-</script>
-
-</body>
-  </html>
+<html>
+  <head>
+    <title> Samad_Wardrobe </title>
+    <link rel ="stylesheet" href="styles.css">
+  </head>
+  <body> 
+    <h1> Interactive Wardrobe</h1>
+    <h2> Our Collection </h2>
+    
+       <ul> 
+       
+          <li> 
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200"  alt="White T-Shirt- $25">
+          </li>
+          <p> White T-Shirt- $25 </p>
+          
+          
+          <li>
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" alt="Black Hoodie">
+          </li>
+          <p> Black Hoodie- $50 </p>
+          
+          
+          <li>
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200" alt="Blue Shirt">
+          </li>
+          <p> Blue Shirt- $35 </p>
+          
+          
+       </ul>
+       
+       <button> View Products </button>
+       
+     <p> Welcome Our Clothing brand </p>
+     
+     <p> Explore Our Collection </p>
+     
+  </body>
+</html>
+         
+      
+      
+    
+  
+  
+  
+  
+  
   
